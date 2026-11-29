@@ -115,6 +115,8 @@ Follow these rules when you compare llm-mini-infer with vLLM, or one configurati
 
 `.github/workflows/image.yml` builds `deploy/Dockerfile` on GitHub's amd64 runners, checks it on the CPU (`tests/deploy/test_image_checks.py`), and publishes it. Start a branch build with `gh workflow run image.yml --ref <branch>`.
 
+The `project` stage builds the wheel in isolation with uv. The `[build-system]` table pins Hatchling. The root `pyproject.toml` uses `build-constraint-dependencies` to pin Hatchling's dependencies. uv applies these constraints to build dependency resolution across the workspace, including when it builds third-party packages from source. They do not constrain the image's runtime dependency resolution.
+
 | trigger | tags |
 |---|---|
 | a push to main that changes the image's inputs (`paths` in `image.yml`) | `:<commit>` (7 characters, immutable) and `:main` |
