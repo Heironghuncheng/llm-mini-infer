@@ -13,7 +13,7 @@ From them, tests check that the pinned stack's lock is the freeze's, that the ru
 
 ## Recording them
 
-Record the files again when the stack they describe changes. This includes `pyproject.toml`'s runtime pins, `CUDA_BASE`, `UBUNTU_SNAPSHOT` and the apt pins. Serve the new image on a GPU to record the files. Changes only to Hatchling's isolated build dependencies do not require a new record. The first build needs the files already. Write them by hand from the lock, the base and the previous record, and replace them after the build.
+When the stack changes (`pyproject.toml`'s pins, `CUDA_BASE`, `UBUNTU_SNAPSHOT` or the apt pins), the files are recorded again from the new image by serving it on a GPU. The first build needs them already, so write them by hand from the lock, the base and the previous record, and replace them after the build. Changes only to Hatchling's isolated build dependencies do not require a new record.
 
 ## The kernels' recorded bytes
 
